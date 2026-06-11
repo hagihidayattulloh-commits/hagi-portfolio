@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio – Hagi Hidayattulloh</title>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #06b6d4;
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card2: #162032;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --tag-bg: #1e3a5f;
+      --tag-text: #93c5fd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 100px 2rem 4rem;
+      background: radial-gradient(ellipse at 70% 40%, rgba(37,99,235,.15) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 80%, rgba(6,182,212,.1) 0%, transparent 55%);
+      text-align: center;
+    }
+    .hero-inner { max-width: 700px; }
+
+    .avatar-wrap {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 1.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 3px;
+    }
+    .avatar-wrap img {
+      width: 100%; height: 100%;
+      border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--bg);
+    }
+    .avatar-placeholder {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; font-weight: 700; color: var(--primary);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--tag-bg); color: var(--tag-text);
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+      padding: .3rem .9rem; border-radius: 999px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(37,99,235,.4);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: .6rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--text-muted); font-size: 1.05rem;
+      max-width: 520px; margin: 0 auto 1.8rem;
+    }
+    .hero-contact {
+      display: flex; flex-wrap: wrap; gap: .7rem;
+      justify-content: center; margin-bottom: 2rem;
+    }
+    .hero-contact a {
+      display: flex; align-items: center; gap: .4rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); text-decoration: none;
+      font-size: .85rem; padding: .45rem 1rem; border-radius: 8px;
+      transition: border-color .2s, color .2s;
+    }
+    .hero-contact a:hover { border-color: var(--primary); color: var(--text); }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--primary); color: #fff;
+      font-size: .95rem; font-weight: 600;
+      padding: .75rem 2rem; border-radius: 10px;
+      text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .hero-cta:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .8rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .5rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700; margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg-card2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .about-text { font-size: .97rem; color: var(--text-muted); }
+    .about-text p { margin-bottom: 1rem; }
+    .about-text strong { color: var(--text); }
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.8rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .8rem; color: var(--text-muted); margin-top: .2rem; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      transition: border-color .25s, transform .2s;
+    }
+    .skill-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .skill-icon {
+      font-size: 1.8rem; margin-bottom: .8rem;
+      display: block;
+    }
+    .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .8rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      background: var(--tag-bg); color: var(--tag-text);
+      font-size: .78rem; font-weight: 500;
+      padding: .25rem .7rem; border-radius: 999px;
+      border: 1px solid rgba(37,99,235,.3);
+    }
+
+    /* ── SKILL BARS ── */
+    .bar-list { display: flex; flex-direction: column; gap: 1rem; }
+    .bar-item label {
+      display: flex; justify-content: space-between;
+      font-size: .88rem; margin-bottom: .35rem;
+      color: var(--text-muted);
+    }
+    .bar-item label span { color: var(--accent); font-weight: 600; }
+    .bar-track {
+      height: 7px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 1s ease;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg-card2); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 2.5rem;
+    }
+    .tl-dot {
+      position: absolute; left: -2rem; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: 3px solid var(--bg-card2);
+    }
+    .tl-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: border-color .25s;
+    }
+    .tl-card:hover { border-color: var(--primary); }
+    .tl-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: .5rem; margin-bottom: .5rem;
+    }
+    .tl-role { font-size: 1.05rem; font-weight: 700; }
+    .tl-date {
+      background: var(--tag-bg); color: var(--tag-text);
+      font-size: .78rem; padding: .25rem .75rem; border-radius: 999px;
+    }
+    .tl-org { color: var(--accent); font-size: .9rem; font-weight: 600; margin-bottom: .8rem; }
+    .tl-card ul { padding-left: 1.2rem; color: var(--text-muted); font-size: .92rem; }
+    .tl-card ul li { margin-bottom: .4rem; }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: border-color .25s;
+    }
+    .edu-card:hover { border-color: var(--primary); }
+    .edu-icon {
+      font-size: 2.2rem; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .edu-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .25rem; }
+    .edu-body .edu-degree { color: var(--accent); font-size: .92rem; font-weight: 600; margin-bottom: .4rem; }
+    .edu-body .edu-year { color: var(--text-muted); font-size: .85rem; margin-bottom: .8rem; }
+    .edu-body p { color: var(--text-muted); font-size: .9rem; }
+    .ipk-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(37,99,235,.15); border: 1px solid rgba(37,99,235,.4);
+      color: var(--tag-text); font-size: .82rem; font-weight: 600;
+      padding: .3rem .75rem; border-radius: 999px; margin-top: .6rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-card2); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .contact-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color .25s, transform .2s;
+      display: flex; flex-direction: column; gap: .4rem;
+    }
+    .contact-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .contact-card .c-icon { font-size: 1.6rem; }
+    .contact-card .c-label { font-size: .8rem; color: var(--text-muted); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .contact-card .c-value { font-size: .95rem; font-weight: 500; color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: .85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">HAGI</span>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#education">Pendidikan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <!--
+        Ganti src di bawah dengan path foto kamu, contoh: src="foto.jpg"
+        Jika tidak ada file foto, hapus tag <img> dan biarkan div .avatar-placeholder tampil
+      -->
+       <img src="foto.jpeg" alt="Hagi Hidayattulloh" /> 
+      <div class="avatar-placeholder"></div>
+    </div>
+
+    <span class="hero-badge">💻 Web Developer &amp; Data Analyst</span>
+    <h1>Hagi<br/><span>Hidayattulloh</span></h1>
+    <p class="hero-sub">
+      Fresh graduate Teknik Informatika dengan passion di pengembangan sistem informasi,
+      analisis data, dan aplikasi berbasis web. Siap berkontribusi nyata.
+    </p>
+
+    <div class="hero-contact">
+      <a href="tel:089643246813">📞 089643246813</a>
+      <a href="mailto:hagihidayattulloh@gmail.com">✉️ hagihidayattulloh@gmail.com</a>
+      <a href=" https://www.linkedin.com/in/hagi-hidayattulloh-920a7038b" target="_blank">💼 LinkedIn</a>
+      <a>📍 Depok, Jawa Barat</a>
+    </div>
+
+    <a href="#contact" class="hero-cta">Hubungi Saya →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">01 &nbsp;—&nbsp; Tentang Saya</p>
+    <h2 class="section-title">Siapa Saya?</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Saya adalah lulusan <strong>S1 Teknik Informatika Universitas Indraprasta PGRI</strong>
+          dengan IPK <strong>3.66</strong>. Memiliki minat kuat pada pengembangan sistem informasi,
+          analisis data, dan aplikasi berbasis web.
+        </p>
+        <p>
+          Berpengalaman membangun aplikasi <strong>PHP-MySQL</strong>, mengelola database,
+          melakukan debugging, dan membuat dokumentasi sistem yang terstruktur.
+        </p>
+        <p>
+          Terbiasa bekerja dalam tim, berorientasi pada solusi, dan mampu menyelesaikan
+          tugas secara sistematis dengan kemampuan analisis dan <em>problem solving</em> yang baik.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">3.66</div>
+          <div class="stat-label">IPK</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Tahun Studi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Teknologi Dikuasai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Pengalaman Magang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">02 &nbsp;—&nbsp; Keahlian</p>
+    <h2 class="section-title">Tech Stack & Tools</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h3>Web Development</h3>
+        <div class="tag-list">
+          <span class="tag">PHP</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🗄️</span>
+        <h3>Database & Query</h3>
+        <div class="tag-list">
+          <span class="tag">SQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Query Optimization</span>
+          <span class="tag">Data Management</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <h3>Microsoft Office</h3>
+        <div class="tag-list">
+          <span class="tag">Excel</span>
+          <span class="tag">VLOOKUP</span>
+          <span class="tag">Pivot Table</span>
+          <span class="tag">IF / LEN / RIGHT</span>
+          <span class="tag">Word</span>
+          <span class="tag">PowerPoint</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🤝</span>
+        <h3>Soft Skills</h3>
+        <div class="tag-list">
+          <span class="tag">Teamwork</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Analisis Sistem</span>
+          <span class="tag">Dokumentasi</span>
+          <span class="tag">Debugging</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Bars -->
+    <div style="margin-top:2.5rem; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:2rem;">
+      <h3 style="font-size:1rem; font-weight:600; margin-bottom:1.5rem; color:var(--text-muted);">Tingkat Penguasaan</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <label>PHP &amp; MySQL <span>80%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="bar-item">
+          <label>HTML &amp; CSS <span>85%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="bar-item">
+          <label>SQL Database Query <span>75%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="bar-item">
+          <label>Microsoft Excel <span>80%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="bar-item">
+          <label>JavaScript <span>65%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">03 &nbsp;—&nbsp; Pengalaman</p>
+    <h2 class="section-title">Riwayat Pengalaman</h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <span class="tl-role">Kuliah Kerja Praktik (KKP)</span>
+            <span class="tl-date">Oktober 2024</span>
+          </div>
+          <div class="tl-org">SDN Kebagusan 04 Pagi</div>
+          <ul>
+            <li>Mengelola administrasi akademik melalui pengolahan data siswa di <strong>Excel</strong> dan <strong>Java NetBeans</strong>.</li>
+            <li>Melakukan input, pembaruan, dan pengecekan data secara rutin untuk memastikan akurasi laporan.</li>
+            <li>Membangun <strong>website sekolah</strong> untuk mendukung kegiatan edukatif dan kreatif.</li>
+            <li>Mengelola sistem buku perpustakaan sekolah.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">04 &nbsp;—&nbsp; Pendidikan</p>
+    <h2 class="section-title">Latar Belakang Pendidikan</h2>
+
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-body">
+        <h3>Universitas Indraprasta PGRI</h3>
+        <p class="edu-degree">S1 Teknik Informatika</p>
+        <p class="edu-year">📅 2021 – 2025</p>
+        <p>
+          Fokus pada pemrograman web, basis data, dan pengembangan sistem informasi.
+          Mengembangkan beberapa proyek aplikasi web menggunakan <strong>PHP</strong>,
+          <strong>MySQL</strong>, dan <strong>JavaScript</strong>.
+        </p>
+        <span class="ipk-badge">⭐ IPK 3.66 / 4.00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">05 &nbsp;—&nbsp; Kontak</p>
+    <h2 class="section-title">Mari Terhubung</h2>
+    <p style="color:var(--text-muted); margin-bottom:2rem; font-size:.97rem;">
+      Terbuka untuk peluang kerja, kolaborasi, atau sekadar ngobrol soal teknologi!
+    </p>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="tel:089643246813">
+        <span class="c-icon">📞</span>
+        <span class="c-label">Telepon</span>
+        <span class="c-value">089643246813</span>
+      </a>
+      <a class="contact-card" href="mailto:hagihidayattulloh@gmail.com">
+        <span class="c-icon">✉️</span>
+        <span class="c-label">Email</span>
+        <span class="c-value">hagihidayattulloh@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/hagi-hidayattulloh-920a7038b" target="_blank">
+        <span class="c-icon">💼</span>
+        <span class="c-label">LinkedIn</span>
+        <span class="c-value">Hagi Hidayattulloh</span>
+      </a>
+      <a class="contact-card" href="#">
+        <span class="c-icon">📍</span>
+        <span class="c-label">Lokasi</span>
+        <span class="c-value">Depok, Jawa Barat</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Hagi Hidayattulloh </p>
+</footer>
+
+</body>
+</html>
